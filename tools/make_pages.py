@@ -269,7 +269,7 @@ def page(sid, card, src, pose_d, jobs, log, groups, prev_next):
     cardline = lambda t, v: f"<p><small>{t}:</small> {E(v)}</p>"
     hair_rows = "".join(f"<div><span>{NM[w]}</span><span>{FIX[w]}</span></div>" for w in NM)
     pv, nx = prev_next
-    nav = (f'<a href="src_{pv}.html">← src_{pv}</a>' if pv else "") + ' · <a href="index.html">목록</a> · ' + (f'<a href="src_{nx}.html">src_{nx} →</a>' if nx else "")
+    nav = (f'<a href="src_{pv}.html">← src_{pv}</a>' if pv else "") + ' · <a href="../index.html">목록</a> · ' + (f'<a href="src_{nx}.html">src_{nx} →</a>' if nx else "")
     compp = (f"얼굴이 가로 <b>{c['col']}</b>, 세로 <b>{c['row']}</b> 3분의 1 구역에 있습니다. 인물(관절점 범위)이 화면 높이의 <b>{c['hcov']:.0f}%</b>, 너비의 <b>{c['wcov']:.0f}%</b>를 차지하고, 얼굴은 위에서 {c['head']:.0f}% 지점입니다."
              if c else "관절점이 없어 구도를 계산하지 못했습니다.")
     head = f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
