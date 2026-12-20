@@ -202,6 +202,11 @@ def page(sid, card, src, pose_d, jobs, log, groups, prev_next):
     if people:
         st, _ = stick_svg(people, W, H)
         pose_note = f"서버에서 뽑은 관절점 17개(사람 {len(people)}명)."
+        legs = sum(1 for i in (13, 14, 15, 16) if people[0][i][2] > 0.3)
+        if (card["shot"] in ("bust", "waist") and legs >= 1) or (card["shot"] == "thigh" and legs >= 3):
+            pose_note += f" ⚠ {SHOT.get(card['shot'], card['shot'])} 샷인데 무릎·발목 점이 {legs}개 잡혔습니다. 화면 밖 다리를 추출이 잘못 짐작했을 수 있어 막대 인형의 아래쪽은 믿지 않는 편이 안전합니다."
+        elif len(people) > int(card["p"]):
+            pose_note += f" ⚠ 카드는 {card['p']}명인데 추출은 {len(people)}명을 찾았습니다. 겹친 사람·그림 속 인물을 따로 센 것일 수 있습니다."
     else:
         st = '<p class="refs">사람을 찾지 못해 막대 인형이 없습니다. 이 그림은 막대 인형 없이 글로만 자세를 건넸습니다.</p>'
         pose_note = ""
