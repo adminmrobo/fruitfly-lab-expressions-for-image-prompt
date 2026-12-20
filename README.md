@@ -15,3 +15,8 @@ python tools\encrypt_baseline.py admin\baseline_plain.json
 암호 문구는 실행할 때 화면에서 입력합니다(12자 이상). 만들어진 `admin\baseline.enc.json`만 커밋합니다. 기준선을 고치면 평문을 고친 뒤 같은 명령을 다시 실행합니다.
 
 글 · 안상선 ((주)M-Robo 대표)
+
+## 구조 분해 페이지 (2026-12-20)
+- `prompts/src_NNN.html` 508장 — 원본마다 열 가지(포즈·카메라 위치·구도·배경·헤어·의상과 분위기·신체 비율·피부색 비율·감정·화풍)와 실제로 돌린 구조화된 프롬프트, 로컬 생성 결과(Qwen-Image-2.1)를 함께 보입니다.
+- 만들기: `python3 tools/make_pages.py <drawing_lab_prompt_design_00 폴더> <원본 그림 폴더들>` — 원본 그림은 싣지 않고, 피부색 비율은 원본에서 계산한 숫자만 남깁니다.
+- 실존 인물·광고·방송 캡처·팬아트로 보이는 원본은 페이지를 만들지 않습니다.
